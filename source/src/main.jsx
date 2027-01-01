@@ -239,7 +239,7 @@ function App(){
   useEffect(()=>{const t=setTimeout(()=>rechauffe(list.map(c=>c.wiki)),900);return()=>clearTimeout(t)},[]);
   useEffect(()=>{if(!blocked)return;const t=setTimeout(()=>setTu(true),9000);return()=>clearTimeout(t)},[blocked]);
   return <MotionConfig reducedMotion="user"><LayoutGroup>
-    <nav>{view.n==='home'?<span/>:<button onClick={()=>go({n:'home'})}>Toutes les marques</button>}
+    <nav>{view.n==='home'?<a className="accueil" href="https://mrmoreautechno.github.io/">Accueil</a>:<button onClick={()=>go({n:'home'})}>Toutes les marques</button>}
       <div><button aria-current={view.n==='all'} onClick={()=>go({n:'all'})}>Trouver{nf?` (${nf})`:''}</button><button aria-current={view.n==='aides'} onClick={()=>go({n:'aides'})}>Mes aides</button><button aria-current={view.n==='cmp'} onClick={()=>go({n:'cmp'})}>Comparatif{sel.length?` (${sel.length})`:''}</button><button aria-expanded={pick} onClick={()=>setPick(!pick)}>Thème</button></div></nav>
     <AnimatePresence mode="popLayout" initial={false} custom={view}>
       <motion.main key={view.n+(view.b||'')} className={view.n} custom={view} variants={DEPTH} initial="far" animate="here" exit="past">
